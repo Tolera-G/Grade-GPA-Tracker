@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade and GPA Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Grade and GPA Tracker</h1>
+    <p class="subtitle">Keep track of your courses, scores and GPA.</p>
+
+    <section class="controls">
+      <input id="search-input" type="text" placeholder="Search courses...">
+      <select id="sort-select">
+        <option value="default">Original order</option>
+        <option value="score-desc">Score: high to low</option>
+        <option value="score-asc">Score: low to high</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+      <label class="check">
+        <input id="passing-only" type="checkbox"> Passing only
+      </label>
+    </section>
+
+    <ul id="course-list" class="course-list"></ul>
+    <p id="empty-message" class="empty-message" hidden>No courses to show.</p>
+
+    <section class="summary">
+      <p>Courses shown: <strong id="course-count">0</strong></p>
+      <p>Total credits: <strong id="total-credits">0</strong></p>
+      <p>GPA: <strong id="gpa">-</strong></p>
+    </section>
+
+    <button id="export-btn" type="button">Export as JSON</button>
+    <pre id="json-output" class="json-output" hidden></pre>
+  </main>
+</body>
+</html>
