@@ -12,11 +12,14 @@ const courses = [
 console.log(courses[0].name);
 
 // 3. FUNCTIONS
-// (none yet)
+function formatCourse(courses){
+  return console.log(`Name${courses.name}: ` `credits${courses.credits}, ` `Score ${courses.score}`);
+}
+console.log(formatCourse(courses[0]));
 
 //4. STARTUP
 for (let i = 0; i < courses.length; i++) {
   const li = document.createElement("li");
-  li.textContent = `${i + 1}. ${courses[i]}`;
+  li.textContent = `${i + 1}. ${courses[i].name}`;
   courseList.append(li);
 }
