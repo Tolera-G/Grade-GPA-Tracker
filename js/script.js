@@ -14,7 +14,7 @@ console.log(courses[0].name);
 // 3. FUNCTIONS
 // (none yet)
 
-// 4. STARTUP
+//4. STARTUP
 for (let i = 0; i < courses.length; i++) {
   const li = document.createElement("li");
   li.textContent = `${i + 1}. ${courses[i]}`;
