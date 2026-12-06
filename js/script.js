@@ -13,8 +13,9 @@ console.log(courses[0].name);
 
 // 3. FUNCTIONS
 function formatCourse(courses){
-  return `Name${courses.name}: ` `credits${courses.credits}, ` `Score ${courses.score}`;
+ `${course.name}: ${course.credits} credits, score ${course.score}`
 }
+formatCourse(courses[0]);
 console.log(formatCourse(courses[0]));
 
 //4. STARTUP
