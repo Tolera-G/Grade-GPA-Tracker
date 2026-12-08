@@ -27,6 +27,14 @@ const passingCourses = getPassingCourses();
 
 console.log(passingCourses);
 console.log(passingCourses.length);
+
+const result = findCourse("Chemistry");
+
+if (result) {
+  console.log(formatCourse(result));
+} else {
+  console.log("Course not found.");
+}
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
   const li = document.createElement("li");
