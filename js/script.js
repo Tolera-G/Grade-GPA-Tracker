@@ -9,6 +9,7 @@ const courses = [
   { name: "Operating System", credits: 7, score: 90 },
   { name: "Web Development", credits: 2, score: 80 }
 ];
+const PASSIING_SCORE = 50;
 
 // 3. FUNCTIONS
 function formatCourse(course) {
