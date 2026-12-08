@@ -23,6 +23,10 @@ function findCourse(name) {
 function getPassingCourses() {
   return courses.filter(course => course.score >= PASSING_SCORE);
 };
+const passingCourses = getPassingCourses();
+
+console.log(passingCourses);
+console.log(passingCourses.length);
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
   const li = document.createElement("li");
