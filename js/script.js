@@ -16,7 +16,7 @@ function formatCourse(course) {
   return `${course.name}: ${course.credits} credits, score ${course.score}`;
 }
 function findCourse(name) {
-  return courses.find(course => course.name === name);
+  return courses.find(course => course.name.toLowerCase() === name.toLowerCase());
 };
 console.log(findCourse("Math"));
 // 4. STARTUP
