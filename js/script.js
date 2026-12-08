@@ -18,7 +18,7 @@ function formatCourse(course) {
 function findCourse(name) {
   return courses.find(course => course.name === name);
 };
-
+console.log(findCourse("Math"));
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
   const li = document.createElement("li");
