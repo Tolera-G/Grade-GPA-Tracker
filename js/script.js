@@ -16,9 +16,13 @@ function formatCourse(course) {
   return `${course.name}: ${course.credits} credits, score ${course.score}`;
 }
 function findCourse(name) {
-  return courses.find(course => course.name.toLowerCase() === name.toLowerCase());
-};
+  return courses.find(course =>
+    course.name.toLowerCase() === name.toLowerCase()
+  );
+}
 console.log(findCourse("Math"));
+console.log(findCourse("math"));
+console.log(findCourse("MATH"));
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
   const li = document.createElement("li");
