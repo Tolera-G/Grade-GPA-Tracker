@@ -20,9 +20,9 @@ function findCourse(name) {
     course.name.toLowerCase() === name.toLowerCase()
   );
 }
-console.log(findCourse("Math"));
-console.log(findCourse("math"));
-console.log(findCourse("MATH"));
+function getPassingCourses() {
+  return courses.filter(course => course.score >= PASSING_SCORE);
+};
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
   const li = document.createElement("li");
