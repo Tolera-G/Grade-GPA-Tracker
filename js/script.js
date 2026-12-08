@@ -15,9 +15,9 @@ const PASSIING_SCORE = 50;
 function formatCourse(course) {
   return `${course.name}: ${course.credits} credits, score ${course.score}`;
 }
-function findCourse(name){
-  return courses.name, credits, score (coures => course );
-}
+function findCourse(name) {
+  return courses.find(course => course.name === name);
+};
 
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
