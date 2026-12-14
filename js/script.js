@@ -48,18 +48,14 @@ function calculateGPA(courseList) {
   return weightedTotal / totalCredits;
 }
 function sortCourses(courseList, sortBy) {
-  // First, create a copy of the original array
   const sortedCourses = courseList.slice();
 
-  // Sort based on the selected option
   if (sortBy === "score-high") {
     sortedCourses.sort((a, b) => b.score - a.score);
-  } 
-  else if (sortBy === "score-low") {
+  } else if (sortBy === "score-low") {
     sortedCourses.sort((a, b) => a.score - b.score);
   }
 
-  // Return the sorted copy
   return sortedCourses;
 }
 function showSummary() {
@@ -82,17 +78,26 @@ function render(list) {
 }
 
 // 4. STARTUP
-// Display summary and courses when the page loads
-showSummary();
-displayCourses(courses);
 
-// Listen for changes in the sorting dropdown
+showSummary();
+render(courses);
+
+// 4. STARTUP
+
+showSummary();
+render(courses);
+
+// Listen for sorting changes
 sortSelect.addEventListener("change", function () {
   const selectedSort = sortSelect.value;
 
+  console.log("Selected option:", selectedSort);
+
   const sortedCourses = sortCourses(courses, selectedSort);
 
-  displayCourses(sortedCourses);
+  console.log("Sorted scores:", sortedCourses.map(course => course.score));
+
+  render(sortedCourses);
 });
 
 // 5. TEMPORARY TESTS (delete later)
@@ -130,6 +135,3 @@ const defaultOrder = sortCourses(courses, "default");
 console.log("High to low:", highToLow.map(course => course.score));
 console.log("Low to high:", lowToHigh.map(course => course.score));
 console.log("Default order:", defaultOrder.map(course => course.score));
-
-// Check original array
-console.log("Original courses:", courses.map(course => course.score));
