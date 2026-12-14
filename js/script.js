@@ -62,6 +62,13 @@ function sortCourses(courseList, sortBy) {
   // Return the sorted copy
   return sortedCourses;
 }
+function showSummary() {
+  const totalCredits = getTotalCredits(courses);
+  const gpa = calculateGPA(courses);
+
+  totalCreditsElement.textContent = totalCredits;
+  gpaElement.textContent = gpa.toFixed(2);
+}
 
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
