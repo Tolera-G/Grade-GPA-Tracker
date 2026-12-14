@@ -1,5 +1,5 @@
 // 1. DOM ELEMENTS
-const courseList = document.querySelector("#course-list");
+const courseListElement = document.querySelector("#course-list");
 const totalCreditsElement = document.querySelector("#total-credits");
 const gpaElement = document.querySelector("#gpa");
 const sortSelect = document.querySelector("#sort-select");
