@@ -79,4 +79,4 @@ console.log("Passing count:", passingCourses.length);
 console.log("Total courses:", courses.length);
 
 // Total credits
-console.log("Total credits:", getTotalCredits());
+console.log("Total credits:", getTotalCredits(courses));
