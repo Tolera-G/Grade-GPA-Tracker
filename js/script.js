@@ -45,6 +45,21 @@ function calculateGPA(courseList) {
 
   return weightedTotal / totalCredits;
 }
+function sortCourses(courseList, sortBy) {
+  // First, create a copy of the original array
+  const sortedCourses = courseList.slice();
+
+  // Sort based on the selected option
+  if (sortBy === "score-high") {
+    sortedCourses.sort((a, b) => b.score - a.score);
+  } 
+  else if (sortBy === "score-low") {
+    sortedCourses.sort((a, b) => a.score - b.score);
+  }
+
+  // Return the sorted copy
+  return sortedCourses;
+}
 
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
