@@ -30,20 +30,16 @@ function getTotalCredits() {
   return courses.reduce((total, course) => total + course.credits, 0);
 }
 function calculateGPA(courseList) {
-  // Handle an empty course list
   if (courseList.length === 0) {
     return 0;
   }
 
-  // Calculate the sum of score × credits
   const weightedTotal = courseList.reduce((total, course) => {
     return total + (course.score * course.credits);
   }, 0);
 
-  // Reuse our previous function to calculate total credits
   const totalCredits = getTotalCredits(courseList);
 
-  // Calculate and return the weighted average
   return weightedTotal / totalCredits;
 }
 
