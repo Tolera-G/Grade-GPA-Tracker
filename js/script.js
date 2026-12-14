@@ -53,3 +53,6 @@ console.log("Passing count:", passingCourses.length);
 
 // Original array is unchanged
 console.log("Total courses:", courses.length);
+
+// Total credits
+console.log("Total credits:", getTotalCredits());
