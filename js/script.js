@@ -26,8 +26,11 @@ function findCourse(name) {
 function getPassingCourses() {
   return courses.filter(course => course.score >= PASSING_SCORE);
 }
-function getTotalCredits() {
-  return courses.reduce((total, course) => total + course.credits, 0);
+function getTotalCredits(courseList) {
+  return courseList.reduce(
+    (total, course) => total + course.credits,
+    0
+  );
 }
 function calculateGPA(courseList) {
   if (courseList.length === 0) {
