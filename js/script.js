@@ -26,6 +26,9 @@ function findCourse(name) {
 function getPassingCourses() {
   return courses.filter(course => course.score >= PASSING_SCORE);
 }
+function getTotalCredits() {
+  return courses.reduce((total, course) => total + course.credits, 0);
+}
 
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
