@@ -82,11 +82,18 @@ function displayCourses(courseList) {
 }
 
 // 4. STARTUP
-for (let i = 0; i < courses.length; i++) {
-  const li = document.createElement("li");
-  li.textContent = `${i + 1}. ${formatCourse(courses[i])}`;
-  courseList.append(li);
-}
+// Display summary and courses when the page loads
+showSummary();
+displayCourses(courses);
+
+// Listen for changes in the sorting dropdown
+sortSelect.addEventListener("change", function () {
+  const selectedSort = sortSelect.value;
+
+  const sortedCourses = sortCourses(courses, selectedSort);
+
+  displayCourses(sortedCourses);
+});
 
 // 5. TEMPORARY TESTS (delete later)
 // Found, with different capitalisation
