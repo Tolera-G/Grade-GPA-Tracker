@@ -154,3 +154,11 @@ button:hover {
   border-radius: 8px;
   font-size: 1rem;
 }
+#search {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 4px 0 8px;
+  font-size: 1rem;
+}
