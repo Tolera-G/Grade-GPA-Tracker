@@ -69,6 +69,17 @@ function showSummary() {
   totalCreditsElement.textContent = totalCredits;
   gpaElement.textContent = gpa.toFixed(2);
 }
+function displayCourses(courseList) {
+  // Clear the previous course list
+  courseListElement.innerHTML = "";
+
+  // Display the supplied courses
+  for (let i = 0; i < courseList.length; i++) {
+    const li = document.createElement("li");
+    li.textContent = `${i + 1}. ${formatCourse(courseList[i])}`;
+    courseListElement.append(li);
+  }
+}
 
 // 4. STARTUP
 for (let i = 0; i < courses.length; i++) {
