@@ -29,10 +29,15 @@
     <p id="empty-message" class="empty-message" hidden>No courses to show.</p>
 
     <section class="summary">
-      <p>Courses shown: <strong id="course-count">0</strong></p>
-      <p>Total credits: <strong id="total-credits">0</strong></p>
-      <p>GPA: <strong id="gpa">-</strong></p>
-    </section>
+  <p>Total credits: <strong id="total-credits">-</strong></p>
+  <p>Weighted GPA: <strong id="gpa">-</strong></p>
+  <label for="sort-select">Sort by</label>
+  <select id="sort-select">
+    <option value="default">Original order</option>
+    <option value="score-high">Score: high to low</option>
+    <option value="score-low">Score: low to high</option>
+  </select>
+</section>
 
     <button id="export-btn" type="button">Export as JSON</button>
     <pre id="json-output" class="json-output" hidden></pre>
