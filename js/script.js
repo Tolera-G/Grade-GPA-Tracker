@@ -56,6 +56,14 @@ for (let i = 0; i < courses.length; i++) {
 
 // 5. TEMPORARY TESTS (delete later)
 // Found, with different capitalisation
+const testCourses = [
+  { name: "Course A", credits: 3, score: 80 },
+  { name: "Course B", credits: 1, score: 60 }
+];
+
+console.log("Test weighted average:", calculateGPA(testCourses));
+console.log("Actual course average:", calculateGPA(courses));
+console.log("Empty list:", calculateGPA([]));
 const found = findCourse("web development");
 console.log(found ? formatCourse(found) : "Course not found.");
 
