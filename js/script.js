@@ -95,3 +95,14 @@ console.log("Total courses:", courses.length);
 
 // Total credits
 console.log("Total credits:", getTotalCredits(courses));
+// Sort courses by score
+const highToLow = sortCourses(courses, "score-high");
+const lowToHigh = sortCourses(courses, "score-low");
+const defaultOrder = sortCourses(courses, "default");
+
+console.log("High to low:", highToLow.map(course => course.score));
+console.log("Low to high:", lowToHigh.map(course => course.score));
+console.log("Default order:", defaultOrder.map(course => course.score));
+
+// Check original array
+console.log("Original courses:", courses.map(course => course.score));
