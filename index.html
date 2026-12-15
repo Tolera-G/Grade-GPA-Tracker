@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,34 +15,28 @@
 
     <section class="controls">
       <input id="search-input" type="text" placeholder="Search courses...">
+
       <select id="sort-select">
         <option value="default">Original order</option>
-        <option value="score-desc">Score: high to low</option>
-        <option value="score-asc">Score: low to high</option>
-        <option value="name">Name: A to Z</option>
+        <option value="score-high">Score: high to low</option>
+        <option value="score-low">Score: low to high</option>
       </select>
+
       <label class="check">
         <input id="passing-only" type="checkbox"> Passing only
       </label>
     </section>
 
-    <label for="search">Search courses</label>
-<input id="search" type="search" placeholder="e.g. database">
-<p id="no-results"></p>
-
     <ul id="course-list" class="course-list"></ul>
-    <p id="empty-message" class="empty-message" hidden>No courses to show.</p>
+
+    <p id="empty-message" class="empty-message" hidden>
+      No courses to show.
+    </p>
 
     <section class="summary">
-  <p>Total credits: <strong id="total-credits">-</strong></p>
-  <p>Weighted GPA: <strong id="gpa">-</strong></p>
-  <label for="sort-select">Sort by</label>
-  <select id="sort-select">
-    <option value="default">Original order</option>
-    <option value="score-high">Score: high to low</option>
-    <option value="score-low">Score: low to high</option>
-  </select>
-</section>
+      <p>Total credits: <strong id="total-credits">-</strong></p>
+      <p>Weighted GPA: <strong id="gpa">-</strong></p>
+    </section>
 
     <button id="export-btn" type="button">Export as JSON</button>
     <pre id="json-output" class="json-output" hidden></pre>
