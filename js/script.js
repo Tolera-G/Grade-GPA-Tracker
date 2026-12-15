@@ -3,6 +3,7 @@ const courseListElement = document.querySelector("#course-list");
 const totalCreditsElement = document.querySelector("#total-credits");
 const gpaElement = document.querySelector("#gpa");
 const sortSelect = document.querySelector("#sort-select");
+const searchInput = document.querySelector("#search");
 // 2. DATA AND CONSTANTS
 const courses = [
   { name: "Data Structures", credits: 5, score: 89 },
@@ -77,10 +78,7 @@ function render(list) {
   }
 }
 
-// 4. STARTUP
 
-showSummary();
-render(courses);
 
 // 4. STARTUP
 
@@ -98,6 +96,9 @@ sortSelect.addEventListener("change", function () {
   console.log("Sorted scores:", sortedCourses.map(course => course.score));
 
   render(sortedCourses);
+});
+searchInput.addEventListener("input", function(event) {
+  console.log(event.target.value);
 });
 
 // 5. TEMPORARY TESTS (delete later)
