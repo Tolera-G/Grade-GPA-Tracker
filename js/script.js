@@ -4,6 +4,7 @@ const totalCreditsElement = document.querySelector("#total-credits");
 const gpaElement = document.querySelector("#gpa");
 const sortSelect = document.querySelector("#sort-select");
 const searchInput = document.querySelector("#search");
+const noResultsElement = document.querySelector("#no-results");
 // 2. DATA AND CONSTANTS
 const courses = [
   { name: "Data Structures", credits: 5, score: 89 },
@@ -85,20 +86,20 @@ function render(list) {
 showSummary();
 render(courses);
 
-// Listen for sorting changes
-sortSelect.addEventListener("change", function () {
-  const selectedSort = sortSelect.value;
-
-  console.log("Selected option:", selectedSort);
-
-  const sortedCourses = sortCourses(courses, selectedSort);
-
-  console.log("Sorted scores:", sortedCourses.map(course => course.score));
-
-  render(sortedCourses);
-});
 searchInput.addEventListener("input", function(event) {
-  console.log(event.target.value);
+  const searchText = event.target.value.toLowerCase();
+
+  const filteredCourses = courses.filter(course =>
+    course.name.toLowerCase().includes(searchText)
+  );
+
+  render(filteredCourses);
+
+  if (filteredCourses.length === 0) {
+    noResultsElement.textContent = "No courses found";
+  } else {
+    noResultsElement.textContent = "";
+  }
 });
 
 // 5. TEMPORARY TESTS (delete later)
