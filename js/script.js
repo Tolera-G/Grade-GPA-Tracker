@@ -66,8 +66,8 @@ function showSummary() {
   gpaElement.textContent = gpa.toFixed(2);
 }
 function render(list) {
-  // Clear the previous course list
-  courseListElement.innerHTML = "";
+  // Clear all existing course elements
+  courseListElement.replaceChildren();
 
   // Display each course
   for (let i = 0; i < list.length; i++) {
@@ -135,3 +135,5 @@ const defaultOrder = sortCourses(courses, "default");
 console.log("High to low:", highToLow.map(course => course.score));
 console.log("Low to high:", lowToHigh.map(course => course.score));
 console.log("Default order:", defaultOrder.map(course => course.score));
+render(courses);
+render(courses);
