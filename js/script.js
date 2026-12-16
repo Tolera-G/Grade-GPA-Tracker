@@ -7,6 +7,9 @@ const searchInput = document.querySelector("#search");
 const noResultsElement = document.querySelector("#no-results");
 const passingOnlyCheckbox = document.querySelector("#passing-only");
 
+const exportButton = document.querySelector("#export-btn");
+const jsonOutput = document.querySelector("#json-output");
+
 // ===== 2. DATA AND CONSTANTS =====
 const PASSING_SCORE = 50;
 
@@ -104,6 +107,10 @@ function updateView() {
 searchInput.addEventListener("input", updateView);
 sortSelect.addEventListener("change", updateView);
 passingOnlyCheckbox.addEventListener("change", updateView);
+exportButton.addEventListener("click", () => {
+  jsonOutput.textContent = JSON.stringify(courses, null, 2);
+  jsonOutput.hidden = false;
+});
 
 // ===== 5. STARTUP =====
 showSummary();
