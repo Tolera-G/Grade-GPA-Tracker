@@ -83,8 +83,11 @@ function updateView() {
   const searchText = searchInput.value.toLowerCase().trim();
   const sortBy = sortSelect.value;
 
+   const passingOnly = passingOnlyCheckbox.checked;
+
   const filtered = courses.filter(course =>
-    course.name.toLowerCase().includes(searchText)
+    course.name.toLowerCase().includes(searchText) &&
+    (!passingOnly || course.score >= PASSING_SCORE)
   );
 
   render(sortCourses(filtered, sortBy));
