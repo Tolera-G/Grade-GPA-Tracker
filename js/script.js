@@ -35,15 +35,28 @@ function findCourse(name) {
 function getPassingCourses() {
   return courses.filter(course => course.score >= PASSING_SCORE);
 }
-
+function hasScore(course) {
+  return typeof course.score === "number" && !Number.isNaN(course.score);
+}
 function getTotalCredits(courseList) {
-  return courseList.reduce((total, { credits }) => total + credits, 0);
+  return courseList.reduce((total, { credits }) => total + (credits ?? 0), 0);
 }
 
 function calculateGPA(courseList) {
-  if (courseList.length === 0) {
+  const graded = courseList.filter(hasScore);
+  const gradedCredits = getTotalCredits(graded);
+
+  if (gradedCredits === 0) {
     return 0;
   }
+
+  const weightedTotal = graded.reduce(
+    (total, course) => total + course.score * (course.credits ?? 0),
+    0
+  );
+
+  return weightedTotal / gradedCredits;
+}
 
   const weightedTotal = courseList.reduce(
     (total, course) => total + course.score * course.credits,
