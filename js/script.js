@@ -62,10 +62,10 @@ function calculateGPA(courseList) {
 function sortCourses(courseList, sortBy) {
   const sortedCourses = [...courseList]; // copy, so the original is untouched
 
-  if (sortBy === "score-high") {
-    sortedCourses.sort((a, b) => b.score - a.score);
+    if (sortBy === "score-high") {
+    sortedCourses.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
   } else if (sortBy === "score-low") {
-    sortedCourses.sort((a, b) => a.score - b.score);
+    sortedCourses.sort((a, b) => (a.score ?? 101) - (b.score ?? 101));
   }
 
   return sortedCourses;
