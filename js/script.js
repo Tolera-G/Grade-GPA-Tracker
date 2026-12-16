@@ -78,13 +78,15 @@ function render(list) {
   noResultsElement.textContent = list.length === 0 ? "No courses found" : "";
 }
 
-// YOUR TURN: one function that reads BOTH controls, then runs 3 steps in order.
-//   Step 1: read the search text (lowercase, trimmed) and the sort value
-//   Step 2: filter `courses` by name, then sort that filtered result
-//   Step 3: render the final list
-// Until you write it, this stub keeps the page working.
 function updateView() {
-  render(courses);
+  const searchText = searchInput.value.toLowerCase().trim();
+  const sortBy = sortSelect.value;
+
+  const filtered = courses.filter(course =>
+    course.name.toLowerCase().includes(searchText)
+  );
+
+  render(sortCourses(filtered, sortBy));
 }
 
 // ===== 4. EVENT LISTENERS =====
