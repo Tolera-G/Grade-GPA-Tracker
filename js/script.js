@@ -19,8 +19,8 @@ const courses = [
 ];
 
 // ===== 3. FUNCTIONS =====
-function formatCourse(course) {
-  return `${course.name}: ${course.credits} credits, score ${course.score}`;
+function formatCourse({ name, credits, score }) {
+  return `${name}: ${credits} credits, score ${score ?? "No score"}`;
 }
 
 function findCourse(name) {
@@ -34,7 +34,7 @@ function getPassingCourses() {
 }
 
 function getTotalCredits(courseList) {
-  return courseList.reduce((total, course) => total + course.credits, 0);
+  return courseList.reduce((total, { credits }) => total + credits, 0);
 }
 
 function calculateGPA(courseList) {
