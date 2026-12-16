@@ -107,6 +107,7 @@ function updateView() {
 searchInput.addEventListener("input", updateView);
 sortSelect.addEventListener("change", updateView);
 passingOnlyCheckbox.addEventListener("change", updateView);
+
 exportButton.addEventListener("click", () => {
   jsonOutput.textContent = JSON.stringify(courses, null, 2);
   jsonOutput.hidden = false;
