@@ -23,12 +23,12 @@ let courses = [
 
 // ===== 3. FUNCTIONS =====
 function formatCourse({ name, credits, score }) {
-  return `${name}: ${credits} credits, score ${score ?? "No score"}`;
+  return `${name ?? "Unnamed course"}: ${credits ?? 0} credits, score ${score ?? "No score"}`;
 }
 
 function findCourse(name) {
   return courses.find(
-    course => course.name.toLowerCase() === name.toLowerCase()
+    course => (course.name ?? "").toLowerCase() === name.toLowerCase()
   );
 }
 
@@ -96,7 +96,7 @@ function updateView() {
 const passingOnly = passingOnlyCheckbox.checked;
 
   const filtered = courses.filter(course =>
-    course.name.toLowerCase().includes(searchText) &&
+        (course.name ?? "").toLowerCase().includes(searchText) &&
     (!passingOnly || course.score >= PASSING_SCORE)
   );
 
