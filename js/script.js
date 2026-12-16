@@ -10,7 +10,7 @@ const passingOnlyCheckbox = document.querySelector("#passing-only");
 // ===== 2. DATA AND CONSTANTS =====
 const PASSING_SCORE = 50;
 
-const courses = [
+let courses = [
   { name: "Data Structures", credits: 5, score: 89 },
   { name: "Algorithm", credits: 5, score: 77 },
   { name: "Database", credits: 3, score: 78 },
@@ -51,7 +51,7 @@ function calculateGPA(courseList) {
 }
 
 function sortCourses(courseList, sortBy) {
-  const sortedCourses = courseList.slice(); // copy, so the original is untouched
+    const sortedCourses = [...courseList]; // copy, so the original is untouched
 
   if (sortBy === "score-high") {
     sortedCourses.sort((a, b) => b.score - a.score);
@@ -65,6 +65,13 @@ function sortCourses(courseList, sortBy) {
 function showSummary() {
   totalCreditsElement.textContent = getTotalCredits(courses);
   gpaElement.textContent = calculateGPA(courses).toFixed(2);
+}
+function updateScore(name, newScore) {
+  courses = courses.map(course =>
+    course.name === name ? { ...course, score: newScore } : course
+  );
+  showSummary();
+  updateView();
 }
 
 function render(list) {
