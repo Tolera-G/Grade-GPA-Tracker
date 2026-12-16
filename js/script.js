@@ -96,6 +96,7 @@ function updateView() {
 // ===== 4. EVENT LISTENERS =====
 searchInput.addEventListener("input", updateView);
 sortSelect.addEventListener("change", updateView);
+passingOnlyCheckbox.addEventListener("change", updateView);
 
 // ===== 5. STARTUP =====
 showSummary();
