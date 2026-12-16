@@ -58,13 +58,6 @@ function calculateGPA(courseList) {
   return weightedTotal / gradedCredits;
 }
 
-  const weightedTotal = courseList.reduce(
-    (total, course) => total + course.score * course.credits,
-    0
-  );
-
-  return weightedTotal / getTotalCredits(courseList);
-}
 
 function sortCourses(courseList, sortBy) {
   const sortedCourses = [...courseList]; // copy, so the original is untouched
