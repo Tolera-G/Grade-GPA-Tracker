@@ -5,6 +5,7 @@ const gpaElement = document.querySelector("#gpa");
 const sortSelect = document.querySelector("#sort-select");
 const searchInput = document.querySelector("#search");
 const noResultsElement = document.querySelector("#no-results");
+const passingOnlyCheckbox = document.querySelector("#passing-only");
 
 // ===== 2. DATA AND CONSTANTS =====
 const PASSING_SCORE = 50;
