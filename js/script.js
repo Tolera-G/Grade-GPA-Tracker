@@ -54,7 +54,7 @@ function calculateGPA(courseList) {
 }
 
 function sortCourses(courseList, sortBy) {
-    const sortedCourses = [...courseList]; // copy, so the original is untouched
+  const sortedCourses = [...courseList]; // copy, so the original is untouched
 
   if (sortBy === "score-high") {
     sortedCourses.sort((a, b) => b.score - a.score);
@@ -93,7 +93,7 @@ function updateView() {
   const searchText = searchInput.value.toLowerCase().trim();
   const sortBy = sortSelect.value;
 
-   const passingOnly = passingOnlyCheckbox.checked;
+const passingOnly = passingOnlyCheckbox.checked;
 
   const filtered = courses.filter(course =>
     course.name.toLowerCase().includes(searchText) &&
