@@ -1,6 +1,7 @@
 # Grade and GPA Tracker
 
 A small web app that lists courses with credits and scores, lets you search, filter and sort them, and calculates a credit-weighted GPA.
+**Live demo:** [https://tolera-g.github.io/Grade-GPA-Tracker/](https://tolera-g.github.io/Grade-GPA-Tracker/)
 
 ![Screenshot](assets/screenshot.png)
 
